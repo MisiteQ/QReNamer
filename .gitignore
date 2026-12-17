@@ -1,0 +1,24 @@
+# Build outputs
+server/web/dist/
+server/qrenamer.exe
+server/qrenamer.exe~
+server/qrenamer
+build-fpk/qrenamer.fpk
+build-fpk/app/qrenamer
+build-fpk/app.tgz
+
+# Node
+web/node_modules/
+web/dist/
+
+# Data
+*.log
+*.tmp
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tools (local dev helpers, not needed in repo)
+.tools/

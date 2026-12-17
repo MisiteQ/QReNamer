@@ -1,0 +1,48 @@
+#!/bin/sh
+# Lifecycle control: start | stop | status
+# Exit codes: 0 = ok / running, 1 = failure, 3 = not running (status only)
+
+APPDIR="${TRIM_APPDEST:-}"
+VARDIR="${TRIM_PKGVAR:-}"
+PIDFILE="$VARDIR/qrenamer.pid"
+LOGFILE="$VARDIR/qrenamer.log"
+BIN="$APPDIR/qrenamer"
+SOCK="$APPDIR/qrenamer.sock"
+
+mkdir -p "$VARDIR"
+
+start() {
+  if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    exit 0
+  fi
+  # Remove stale socket file
+  rm -f "$SOCK"
+  # QRENAMER_SOCK tells the binary to listen on unix socket instead of TCP.
+  QRENAMER_SOCK="$SOCK" QRENAMER_DATA="$VARDIR" \
+    nohup "$BIN" >> "$LOGFILE" 2>&1 &
+  echo $! > "$PIDFILE"
+  exit 0
+}
+
+stop() {
+  if [ -f "$PIDFILE" ]; then
+    kill "$(cat "$PIDFILE")" 2>/dev/null
+    rm -f "$PIDFILE"
+  fi
+  rm -f "$SOCK"
+  exit 0
+}
+
+status() {
+  if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+    exit 0
+  fi
+  exit 3
+}
+
+case "$1" in
+  start)  start ;;
+  stop)   stop ;;
+  status) status ;;
+  *)      exit 1 ;;
+esac

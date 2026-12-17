@@ -1,0 +1,52 @@
+:root {
+  /* Brand colors from logo: white + orange folder + blue check */
+  --bg: #f4f5f7;
+  --bg-panel: #ffffff;
+  --bg-elevated: #eef0f4;
+  --border: #dde1e8;
+  --text: #1c2130;
+  --text-dim: #6b7280;
+  --orange: #ff8a1e;
+  --orange-deep: #f2760a;
+  --orange-soft: rgba(255, 138, 30, 0.12);
+  --blue: #2563eb;
+  --blue-deep: #1d4ed8;
+  --blue-soft: rgba(37, 99, 235, 0.10);
+  --danger: #e5534b;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #app { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+button:hover { border-color: var(--orange); color: var(--orange-deep); }
+button.primary { background: var(--orange); border-color: var(--orange); color: #ffffff; font-weight: 600; }
+button.primary:hover { filter: brightness(1.05); color: #ffffff; background: var(--orange-deep); }
+button.primary.accent { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+button.primary.accent:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #ffffff; }
+
+input, select {
+  font: inherit;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }

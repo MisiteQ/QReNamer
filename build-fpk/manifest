@@ -1,0 +1,12 @@
+appname = qrenamer
+version = 0.1.0
+display_name = QReNamer 批量重命名
+desc = 在 NAS 上对文件批量重命名：规则链、实时预览、冲突检测、预设保存。深色控制台界面，轻量高效。
+platform = all
+source = thirdparty
+maintainer = MisiteQ
+maintainer_url = https://github.com/MisiteQ
+distributor = MisiteQ
+os_min_version = 1.1.3100
+desktop_uidir = ui
+desktop_applaunchname = qrenamer.Application

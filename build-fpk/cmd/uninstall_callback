@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep user presets/logs by default; deletion handled by wizard selection.
+exit 0

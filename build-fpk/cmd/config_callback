@@ -1,0 +1,40 @@
+#!/bin/bash
+# ============================================================
+# QReNamer 配置变更后处理（应用中心「应用设置」保存后调用）
+# 把向导输入的"允许访问路径"（每行一个）写入 ${TRIM_PKGVAR}/allowed_folders.json
+# 后端 server 会实时读取该文件，无需重启应用。
+# ============================================================
+if [ -z "${TRIM_PKGVAR}" ]; then
+    echo "错误：TRIM_PKGVAR 未设置" >&2
+    exit 1
+fi
+mkdir -p "${TRIM_PKGVAR}" 2>/dev/null || true
+FOLDER_INPUT="${wizard_allowed_folders:-}"
+
+# 把多行文本按行拆分、去空行、去重，输出 JSON 数组
+FOLDERS_JSON="$(printf '%s\n' "$FOLDER_INPUT" | awk '
+BEGIN { printf "["; first = 1 }
+{
+  sub(/^[[:space:]]+/, "", $0)
+  sub(/[[:space:]]+$/, "", $0)
+  if (length($0) == 0) next
+  if (seen[$0]++) next
+  if (!first) printf ","
+  first = 0
+  gsub(/\\/, "\\\\", $0)
+  gsub(/"/, "\\\"", $0)
+  printf "\"%s\"", $0
+}
+END { print "]" }
+')"
+
+# 原子写入
+TARGET="${TRIM_PKGVAR}/allowed_folders.json"
+TMP="${TARGET}.tmp.$$"
+printf '%s\n' "$FOLDERS_JSON" > "$TMP"
+chmod 644 "$TMP"
+chown qrenamer:qrenamer "$TMP" 2>/dev/null || true
+mv -f "$TMP" "$TARGET"
+
+echo "已更新允许访问文件夹：$FOLDERS_JSON"
+exit 0
