@@ -1,22 +1,14 @@
 {
-    ".url": {
-        "qrenamer.Application": {
-            "title": "QReNamer",
-            "icon": "images/icon-{0}.png",
-            "type": "iframe",
-            "protocol": "",
-            "gatewaySocket": "qrenamer.sock",
-            "gatewayPrefix": "/app/qrenamer",
-            "url": "/app/qrenamer",
-            "width": 1280,
-            "height": 820,
-            "allUsers": false,
-            "control": {
-                "accessPerm": "readonly",
-                "fullUrlPerm": "readonly",
-                "portPerm": "readonly",
-                "pathPerm": "readonly"
-            }
-        }
+  ".url": {
+    "QReNamer.Application": {
+      "title": "QReNamer",
+      "icon": "images/icon-{0}.png",
+      "type": "iframe",
+      "protocol": "",
+      "gatewayPrefix": "/app/QReNamer",
+      "gatewaySocket": "qrenamer.sock",
+      "url": "/app/QReNamer",
+      "allUsers": true
     }
+  }
 }

@@ -472,7 +472,7 @@ onMounted(async () => {
           <button class="about-close" @click="aboutOpen = false">×</button>
         </div>
         <div class="about-body">
-          <div class="about-row"><span class="about-label">版本</span><span class="about-value">v0.1.0</span></div>
+          <div class="about-row"><span class="about-label">版本</span><span class="about-value">v0.1.6</span></div>
           <div class="about-row"><span class="about-label">作者</span><span class="about-value">MisiteQ</span></div>
           <div class="about-row"><span class="about-label">平台</span><span class="about-value">飞牛 fnOS</span></div>
           <div class="about-row"><span class="about-label">功能</span><span class="about-value">规则链 · 实时预览 · 冲突检测 · 预设保存</span></div>

@@ -51,15 +51,21 @@ func main() {
 	// Static frontend (SPA fallback)
 	mux.Handle("/", http.FileServer(http.FS(spaFS{dist})))
 
-	// Always strip /app/qrenamer prefix if present (fnOS gateway forwards
+	// Always strip /app/QReNamer prefix if present (fnOS gateway forwards
 	// full path with this prefix; direct socket access also works).
+	// gatewayPrefix 路径大小写必须与 appname 完全一致，否则框架不自动注册。
+	// 网关转发示例: GET /app/QReNamer/api/health -> 应用内部路径 /api/health
 	var handler http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		const prefix = "/app/qrenamer"
-		if len(r.URL.Path) > len(prefix) && r.URL.Path[:len(prefix)] == prefix {
-			r.URL.Path = r.URL.Path[len(prefix):]
-		} else if r.URL.Path == prefix {
+		const prefix = "/app/QReNamer"
+		p := r.URL.Path
+		if p == prefix {
+			// /app/QReNamer -> /
 			r.URL.Path = "/"
+		} else if len(p) > len(prefix) && p[:len(prefix)] == prefix && p[len(prefix)] == '/' {
+			// /app/QReNamer/xxx -> /xxx（确保是目录边界匹配）
+			r.URL.Path = p[len(prefix):]
 		}
+		// 其余情况：直接以原始路径处理（可能是直连 socket 测试）
 		mux.ServeHTTP(w, r)
 	})
 
