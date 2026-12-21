@@ -1,5 +1,5 @@
 appname = QReNamer
-version = 0.1.6
+version = 0.1.7
 display_name = QReNamer 批量重命名
 desc = 在 NAS 上对文件批量重命名：规则链、实时预览、冲突检测、预设保存。深色控制台界面，轻量高效。
 platform = all
@@ -7,8 +7,8 @@ source = thirdparty
 maintainer = MisiteQ
 maintainer_url = https://github.com/MisiteQ
 distributor = MisiteQ
-os_min_version = 1.1.8
-changelog = v0.1.6：修复桌面图标打开 404（统一网关自动注册），网关路径大小写与包名对齐。
+os_min_version = 1.1.3100
+changelog = v0.1.7：统一网关最低系统版本声明提升至 1.1.3100。
 desktop_appname = QReNamer.Application
 desktop_applaunchname =
 desktop_uidir = ui

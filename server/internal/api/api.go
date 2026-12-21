@@ -24,7 +24,7 @@ func decode(r *http.Request, v any) error {
 
 // Health is a readiness probe for the lifecycle status script.
 func Health(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]any{"ok": true, "service": "qrenamer", "version": "0.1.6"})
+	writeJSON(w, map[string]any{"ok": true, "service": "qrenamer", "version": "0.1.7"})
 }
 
 // ScanRequest asks the server to list a directory and build a rename plan.
